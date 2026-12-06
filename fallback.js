@@ -37,7 +37,7 @@ window.initMap=function(){
   cities.forEach((c,i)=>L.circleMarker(c.xy,{radius:i<12?7:5,color:i<12?'#a83b35':'#d1a846',fillColor:i<12?'#a83b35':'#d1a846',fillOpacity:.95,weight:2}).addTo(i<12?markerLayer:cityLayer).bindTooltip(c.name[L()]).on('click',()=>showCity(i)));
   states.forEach(s=>L.circleMarker([s[1],s[2]],{radius:3,color:'#454841',fillColor:'#454841',fillOpacity:.6,weight:1}).addTo(cityLayer).bindTooltip(s[0]));
 };
-if(!window.L)render();
+if(!window.L||typeof window.L.map!=='function')renderVectorMap();
 const cityTrack=document.getElementById('city-track');
 function setCityImageBackups(){cityTrack.querySelectorAll('.city-image').forEach((el,i)=>{if(!el.style.backgroundImage.includes('fallback-'))el.style.backgroundImage+=`,url('${cities[i].region[0]==='south'?'fallback-alpine.svg':'fallback-city.svg'}')`})}
 setCityImageBackups();new MutationObserver(setCityImageBackups).observe(cityTrack,{childList:true});
