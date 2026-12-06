@@ -26,16 +26,16 @@ function renderVectorMap(){
   }));
 }
 window.initMap=function(){
-  if(!window.L){map={flyTo(){}};renderVectorMap();return;}
+  if(!window.L||typeof window.L.map!=='function'){map={flyTo(){}};renderVectorMap();return;}
   if(!map||typeof map.flyTo!=='function'){
-    map=L.map('map',{scrollWheelZoom:false}).setView([51.15,10.35],6);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-    markerLayer=L.layerGroup().addTo(map);cityLayer=L.layerGroup().addTo(map);
+    map=window.L.map('map',{scrollWheelZoom:false}).setView([51.15,10.35],6);
+    window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+    markerLayer=window.L.layerGroup().addTo(map);cityLayer=window.L.layerGroup().addTo(map);
   }
   document.getElementById('map').classList.remove('vector-map');
   markerLayer.clearLayers();cityLayer.clearLayers();
-  cities.forEach((c,i)=>L.circleMarker(c.xy,{radius:i<12?7:5,color:i<12?'#a83b35':'#d1a846',fillColor:i<12?'#a83b35':'#d1a846',fillOpacity:.95,weight:2}).addTo(i<12?markerLayer:cityLayer).bindTooltip(c.name[L()]).on('click',()=>showCity(i)));
-  states.forEach(s=>L.circleMarker([s[1],s[2]],{radius:3,color:'#454841',fillColor:'#454841',fillOpacity:.6,weight:1}).addTo(cityLayer).bindTooltip(s[0]));
+  cities.forEach((c,i)=>window.L.circleMarker(c.xy,{radius:i<12?7:5,color:i<12?'#a83b35':'#d1a846',fillColor:i<12?'#a83b35':'#d1a846',fillOpacity:.95,weight:2}).addTo(i<12?markerLayer:cityLayer).bindTooltip(c.name[L()]).on('click',()=>showCity(i)));
+  states.forEach(s=>window.L.circleMarker([s[1],s[2]],{radius:3,color:'#454841',fillColor:'#454841',fillOpacity:.6,weight:1}).addTo(cityLayer).bindTooltip(s[0]));
 };
 if(!window.L||typeof window.L.map!=='function')renderVectorMap();
 const cityTrack=document.getElementById('city-track');
